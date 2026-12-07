@@ -2,12 +2,12 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**让 Claude Code、Antigravity CLI（`agy`）等任何 MCP 客户端，通过本机的 Codex CLI 与 OpenAI Codex（GPT 模型）协作。**
+**一个工具：让你电脑上的其他模型和智能体软件，通过本机的 Codex CLI 调用 GPT 模型。**
 
-codex-cli-mcp 是一个 [Model Context Protocol](https://modelcontextprotocol.io)（MCP）服务器，封装本机的 `codex` 命令。你正在用的智能体（Claude Code 里的 Claude、Antigravity CLI 里的 Gemini 或 Claude 等）可以把任务交给 GPT、向它提问、在同一个 Codex 会话里和它多轮对话、请它做代码审查，或在后台运行耗时的 Codex 任务，结果以结构化数据返回。
+codex-cli-mcp 是一个 [Model Context Protocol](https://modelcontextprotocol.io)（MCP）服务器，封装本机的 `codex` 命令。任何 MCP 客户端都能使用它：Claude Code、Antigravity CLI（`agy`，可用 Gemini、Claude 等模型），或其他智能体和 harness 软件。通过它，你正在用的模型可以把任务交给 GPT、向它提问、在同一个 Codex 会话里和它多轮对话、请它做代码审查，或在后台运行耗时的 Codex 任务，结果以结构化数据返回。
 
 ```
-Claude Code / Antigravity CLI（agy）/ 其他 MCP 客户端
+Claude Code / Antigravity CLI（agy）/ 其他模型和 harness
         │  MCP（stdio）
         ▼
   codex-cli-mcp  ──►  codex exec / resume / fork / review / …  ──►  GPT 模型

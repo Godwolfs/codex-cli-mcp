@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "codex-cli-mcp"
 version = "0.1.0"
-description = "MCP server that lets Claude Code, the Antigravity CLI and other MCP clients work with OpenAI Codex (GPT) through your local Codex CLI: tasks, multi-turn sessions, code review, background jobs."
+description = "MCP tool that lets other models and agent harnesses on your computer (Claude Code, Antigravity CLI, any MCP client) call GPT models through your local Codex CLI."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"

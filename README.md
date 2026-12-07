@@ -2,12 +2,12 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**Let Claude Code, the Antigravity CLI (`agy`) and any other MCP client work with OpenAI Codex (GPT models) through the Codex CLI on your own machine.**
+**A tool that lets other models and agent harnesses on your computer call GPT models through your local Codex CLI.**
 
-codex-cli-mcp is a [Model Context Protocol](https://modelcontextprotocol.io) server that wraps the local `codex` command. The agent you already use (Claude in Claude Code, Gemini or Claude in the Antigravity CLI, and so on) can hand a task to GPT, ask it a question, keep a multi-turn conversation with it in one Codex session, get a code review from it, or run long Codex jobs in the background, and get the results back as structured data.
+codex-cli-mcp is a [Model Context Protocol](https://modelcontextprotocol.io) server that wraps the `codex` command on your machine. Any MCP client can use it: Claude Code, the Antigravity CLI (`agy`, with Gemini, Claude or other models), or another agent or harness. Through it, the model you are already using can hand a task to GPT, ask it a question, keep a multi-turn conversation with it in one Codex session, get a code review from it, or run long Codex jobs in the background, and get the results back as structured data.
 
 ```
-Claude Code / Antigravity CLI (agy) / other MCP client
+Claude Code / Antigravity CLI (agy) / other models and harnesses
         │  MCP (stdio)
         ▼
   codex-cli-mcp  ──►  codex exec / resume / fork / review / …  ──►  GPT models
