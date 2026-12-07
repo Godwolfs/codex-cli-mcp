@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codex-cli-mcp"
+version = "0.1.0"
+description = "MCP server that lets Claude Code, the Antigravity CLI and other MCP clients work with OpenAI Codex (GPT) through your local Codex CLI: tasks, multi-turn sessions, code review, background jobs."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Godwolfs" }]
+keywords = ["mcp", "model-context-protocol", "codex", "openai", "gpt", "claude-code", "antigravity", "agent"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development",
+]
+dependencies = [
+    "mcp>=2.3,<3",
+    "pydantic>=2.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/Godwolfs/codex-cli-mcp"
+Issues = "https://github.com/Godwolfs/codex-cli-mcp/issues"
+Changelog = "https://github.com/Godwolfs/codex-cli-mcp/blob/main/CHANGELOG.md"
+
+[project.scripts]
+codex-cli-mcp = "codex_cli_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/codex_cli_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/codex_cli_mcp", "tests", "README.md", "README.zh-CN.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]

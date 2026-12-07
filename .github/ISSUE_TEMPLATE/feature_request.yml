@@ -1,0 +1,15 @@
+name: Feature request
+description: A Codex CLI feature you want exposed, or another improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to do
+    validations:
+      required: true
+  - type: textarea
+    id: codex
+    attributes:
+      label: Related Codex CLI command or flag
+      description: If it maps to a codex subcommand or flag, name it and the Codex version.

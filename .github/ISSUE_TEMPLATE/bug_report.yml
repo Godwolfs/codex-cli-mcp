@@ -1,0 +1,31 @@
+name: Bug report
+description: Something does not work as described.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The tool you called, its arguments, and what it returned. Remove private paths and tokens.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of the codex_version tool, or `codex --version` and the codex-cli-mcp version.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS and MCP client
+      placeholder: Windows 11, Claude Code 2.x
+    validations:
+      required: true
