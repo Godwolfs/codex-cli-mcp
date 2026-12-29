@@ -97,3 +97,17 @@ def test_list_read_and_purge(work):
     with pytest.raises(ValueError):
         jobs.purge_jobs(0)
     assert jobs.purge_jobs(1)["removed_count"] == 0
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="只有 Windows 会弹出控制台窗口")
+def test_runner_has_no_console_window(work, monkeypatch):
+    """后台进程（经虚拟环境的 python.exe 启动）不能带有控制台窗口。"""
+    probe = work / "probe.py"
+    probe.write_text("import ctypes, pathlib, sys\n"
+                     "pathlib.Path(sys.argv[2], 'window.txt').write_text(str(ctypes.windll.kernel32.GetConsoleWindow()))\n")
+    monkeypatch.setattr(jobs, "__file__", str(probe))
+    d = _start([sys.executable, "-c", ""], work)
+    end = time.monotonic() + 15
+    while time.monotonic() < end and not ((d / "window.txt").exists() and (d / "window.txt").read_text()):
+        time.sleep(0.05)
+    assert (d / "window.txt").read_text() == "0"

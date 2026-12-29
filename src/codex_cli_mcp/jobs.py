@@ -136,12 +136,10 @@ def kill_tree(pid: int | None) -> None:
             pass
 
 
-def _new_group_kwargs(detached: bool) -> dict[str, Any]:
+def _new_group_kwargs() -> dict[str, Any]:
     if IS_WINDOWS:
-        flags = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW
-        if detached:
-            flags |= subprocess.DETACHED_PROCESS
-        return {"creationflags": flags}
+        # 不能加 DETACHED_PROCESS：它会让 CREATE_NO_WINDOW 失效，虚拟环境的 python.exe 再启动一层时会弹出黑框
+        return {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW}
     return {"start_new_session": True}
 
 
@@ -220,7 +218,7 @@ def start_job(d: Path, argv: list[str], *, cwd: str, stdin_text: str = "", timeo
     subprocess.Popen(
         [sys.executable, str(Path(__file__).resolve()), "run-job", str(d)],
         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        cwd=str(d), close_fds=True, **_new_group_kwargs(detached=True),
+        cwd=str(d), close_fds=True, **_new_group_kwargs(),
     )
     deadline = time.monotonic() + 10
     while time.monotonic() < deadline and not (d / "runner.json").exists():
@@ -388,7 +386,7 @@ def _runner_main(d: Path) -> int:
             (d / "stderr.txt").open("wb") as ferr:
         try:
             child = subprocess.Popen(argv, cwd=meta.get("cwd") or None, stdin=fin, stdout=fout,
-                                     stderr=ferr, env=env, **_new_group_kwargs(detached=False))
+                                     stderr=ferr, env=env, **_new_group_kwargs())
         except OSError as exc:
             write_json(d / "runner.json", {"runner_pid": os.getpid(), "child_pid": None, "started_at": now_iso()})
             write_json(d / "exit.json", {"exit_code": None, "finished_at": now_iso(),
